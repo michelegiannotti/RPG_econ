@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Economist Skill Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful but exact — a game's character screen kept honest by real grades.
+   IDEA: an RPG character sheet: stats radar, quest log, skill tree, battle log, bestiary.
+   PICTURE: a big 8-axis radar with a dashed "PhD-ready" ring, fog where nothing is assessed yet.
+   COLOUR and TYPE: deep forest ground (a skill tree grows), moss panels, one lime XP accent; Pixelify Sans for headings, IBM Plex Sans body.
+   LAYOUT: hero = character card + radar; then quests, skill tree by branch with filters, battle log, legend. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2ec,#0d1c18);--panel:light-dark(#ffffff,#15302a);--panel2:light-dark(#dfe8df,#1d3d35);
+--ink:light-dark(#0f231d,#e6efe9);--mute:light-dark(#4b625a,#9db5ab);--line:light-dark(#c3d2c7,#2b5046);
+--xp:light-dark(#4d7a00,#d6f25a);--xpbg:light-dark(#d9e7c4,#29473d);--bad:light-dark(#b3261e,#ff8a7a);--fog:light-dark(#b9c7bd,#3a5a51)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.px{font-family:"Pixelify Sans","IBM Plex Sans",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}h2{font-size:28px;margin-bottom:14px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:stretch}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:22px}
+.sig{width:84px;height:84px;flex:none}
+.who{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.cls{color:var(--mute);font-size:15px}
+.lvl{font-family:"Pixelify Sans";font-size:22px;color:var(--xp)}
+.bar{height:14px;background:var(--xpbg);border-radius:7px;overflow:hidden;margin:6px 0 4px}
+.bar>i{display:block;height:100%;background:var(--xp);border-radius:7px;transition:width .8s ease}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.stat{background:var(--panel2);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-family:"Pixelify Sans";font-size:26px;line-height:1.1}
+.stat span{font-size:13px;color:var(--mute)}
+.fig{position:relative;min-height:420px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.rcap{font-size:13px;color:var(--mute);margin-top:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.q{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border:0}.q small{color:var(--mute);white-space:nowrap}.over{color:var(--bad);font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--xp);outline-offset:2px}
+.branch{margin-bottom:26px}.branch h3{font-size:20px;margin-bottom:10px;display:flex;justify-content:space-between;gap:12px}
+.branch h3 small{font-family:"IBM Plex Sans";font-size:14px;color:var(--mute);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.sk{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+.sk.fog{border-style:dashed;background:transparent;color:var(--mute)}
+.sk.lock{opacity:.6;border-style:dotted;background:transparent}
+.sk .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sk .nm{font-weight:600;line-height:1.3}.tier{font-size:13px;color:var(--mute);white-space:nowrap}
+.pips{display:flex;gap:4px;margin:8px 0 4px}.pips i{flex:1;height:8px;border-radius:2px;background:var(--xpbg)}
+.pips i.on{background:var(--xp)}.sk.fog .pips i{background:var(--fog);opacity:.5}
+.meta{font-size:13px;color:var(--mute)}.note{font-size:13px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}.ok{color:var(--xp);font-weight:600}.ko{color:var(--bad);font-weight:600}
+.empty{color:var(--mute);font-style:italic}
+dl.leg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}dl.leg dt{font-family:"Pixelify Sans";color:var(--xp)}dl.leg dd{margin:0}
+#status{font-size:13px;color:var(--mute);margin-top:10px}
+pre,.scroll{overflow-x:auto}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.fig{min-height:340px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.bar>i{transition:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band"><div class="wrap hero">
+  <div class="card">
+    <div class="who">
+      <svg class="sig" viewBox="0 0 84 84" aria-hidden="true">
+        <polygon points="42,4 78,23 78,61 42,80 6,61 6,23" fill="var(--panel2)" stroke="var(--xp)" stroke-width="3"/>
+        <polygon points="42,18 64,30 64,54 42,66 20,54 20,30" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <path d="M24 56 L34 42 L44 48 L60 26" fill="none" stroke="var(--xp)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="60" cy="26" r="4" fill="var(--xp)"/>
+      </svg>
+      <div><h1 id="name">The Economist</h1><div class="cls" id="cls">Unassessed wanderer</div></div>
+    </div>
+    <div class="lvl" id="lvl">Level 1</div>
+    <div class="bar"><i id="xpb" style="width:0%"></i></div>
+    <div class="meta" id="xpt">0 XP</div>
+    <div class="stats">
+      <div class="stat"><b id="sDue">0</b><span>reviews due today</span></div>
+      <div class="stat"><b id="sAss">0</b><span>skills assessed</span></div>
+      <div class="stat"><b id="sReady">0</b><span>at PhD level (3+)</span></div>
+      <div class="stat"><b id="sSes">0</b><span>sessions played</span></div>
+    </div>
+    <div id="status">Loading state.json…</div>
+    <label id="pickw" hidden style="margin-top:8px;font-size:14px">Load state.json: <input type="file" id="pick" accept=".json,application/json"></label>
+  </div>
+  <div class="card">
+    <h2>Attributes</h2>
+    <div class="fig" id="radar"><svg id="rsvg" role="img" aria-label="Radar chart of average skill level per branch"></svg></div>
+    <div class="rcap">Each axis is the branch's average level, 0–4. Unassessed skills count as 0, and a "?" marks a branch nothing has been tested in yet. The dashed ring is PhD-ready (level 3).</div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="card"><h2>Quest log</h2><div id="due"></div></div>
+  <div class="card"><h2>Bestiary of misconceptions</h2><div id="best"></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Skill tree</h2>
+  <div class="tabs" id="tabs" role="toolbar" aria-label="Filter by branch"></div>
+  <div id="tree"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="card"><h2>Battle log</h2><div class="scroll" id="log"></div></div>
+  <div class="card"><h2>Rules of the game</h2>
+    <dl class="leg">
+      <dt>?</dt><dd>Not assessed yet. Hidden in fog until the diagnostic reaches it.</dd>
+      <dt>Lv 0</dt><dd>Unknown: never seen it, or can't use it.</dd>
+      <dt>Lv 1</dt><dd>Recall: can state the definition or result.</dd>
+      <dt>Lv 2</dt><dd>Compute: can work through standard problems.</dd>
+      <dt>Lv 3</dt><dd>Derive: can prove it and rebuild it from scratch. PhD-ready.</dd>
+      <dt>Lv 4</dt><dd>Master: can apply it to new problems, critique papers that use it, and teach it.</dd>
+      <dt>Boxes</dt><dd>Spaced repetition. Box 1→5 come back after 1, 3, 7, 16 and 35 days. A miss sends the skill back to box 1.</dd>
+      <dt>Locked</dt><dd>Frontier topics open once the Tier 1 skills they rely on reach level 3.</dd>
+    </dl>
+  </div>
+</div></section>
+
+<script>
+{
+const BR=["Math","Prob & Stats","Econometrics","Causal Inference","Micro & Structural","ML / DL / AI","Coding","Frontier"];
+const CLS={"Math":"Analyst","Prob & Stats":"Probabilist","Econometrics":"Econometrician","Causal Inference":"Identifier","Micro & Structural":"Theorist","ML / DL / AI":"Machine Learner","Coding":"Engineer","Frontier":"Pioneer"};
+const LVXP=[0,100,250,450,700];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const today=new Date().toISOString().slice(0,10);
+let S={profile:{},skills:[],log:[]},filter="All";
+
+function avg(b){const k=S.skills.filter(s=>s.b===b);if(!k.length)return{v:0,any:false};
+  return{v:k.reduce((a,s)=>a+(s.lv??0),0)/k.length/4,any:k.some(s=>s.lv!=null)}}
+
+function drawRadar(){const s=$("rsvg"),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const cx=W/2,cy=H/2,R=Math.min(W,H)/2-(W<520?46:70),n=BR.length,sm=W<520;
+  const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*R*r,cy+Math.sin(a)*R*r]};
+  let g="";
+  for(let k=1;k<=4;k++){const p=BR.map((_,i)=>pt(i,k/4).join(",")).join(" ");
+    g+=`<polygon points="${p}" fill="none" stroke="var(--line)" stroke-width="${k==3?2:1}" ${k==3?'stroke-dasharray="6 5" stroke="var(--mute)"':''}/>`}
+  BR.forEach((_,i)=>{const[x,y]=pt(i,1);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`});
+  const vals=BR.map(b=>avg(b));
+  const poly=vals.map((v,i)=>pt(i,Math.max(v.v,0.02)).join(",")).join(" ");
+  g+=`<polygon points="${poly}" fill="var(--xp)" fill-opacity=".28" stroke="var(--xp)" stroke-width="3" stroke-linejoin="round"/>`;
+  vals.forEach((v,i)=>{const[x,y]=pt(i,Math.max(v.v,0.02));g+=`<circle cx="${x}" cy="${y}" r="4.5" fill="var(--xp)"/>`});
+  BR.forEach((b,i)=>{const[x,y]=pt(i,1.17),v=vals[i];const lab=sm?b.split(/[ &/]/)[0]:b;
+    const anc=Math.abs(x-cx)<8?"middle":x>cx?"start":"end";
+    g+=`<text x="${x}" y="${y}" text-anchor="${anc}" dominant-baseline="middle" font-size="${sm?12:14}" fill="var(--ink)" font-weight="600">${esc(lab)}</text>`;
+    g+=`<text x="${x}" y="${y+(sm?14:17)}" text-anchor="${anc}" dominant-baseline="middle" font-size="${sm?11:13}" fill="var(--mute)">${v.any?(v.v*4).toFixed(1):"?"}</text>`});
+  s.innerHTML=g}
+const ro=new ResizeObserver(drawRadar);ro.observe($("rsvg"));
+
+function render(){
+  const sk=S.skills,ass=sk.filter(s=>s.lv!=null);
+  const xp=ass.reduce((a,s)=>a+LVXP[Math.max(0,Math.min(4,s.lv|0))],0)+(S.log||[]).length*10;
+  const L=Math.floor(Math.sqrt(xp/60))+1,lo=60*(L-1)**2,hi=60*L**2;
+  $("lvl").textContent="Level "+L;$("xpt").textContent=`${xp} XP · ${hi-xp} XP to level ${L+1}`;
+  $("xpb").style.width=Math.round((xp-lo)/(hi-lo)*100)+"%";
+  if(S.profile.name)$("name").textContent=S.profile.name;
+  let best=null,bv=-1;BR.forEach(b=>{const a=avg(b);if(a.any&&a.v>bv){bv=a.v;best=b}});
+  $("cls").textContent=best?`Class: ${CLS[best]} · started ${S.profile.started||""}`:"Unassessed wanderer · the diagnostic will reveal your class";
+  const due=ass.filter(s=>s.next&&s.next<=today).sort((a,b)=>a.next<b.next?-1:1);
+  $("sDue").textContent=due.length;$("sAss").textContent=`${ass.length}/${sk.length}`;
+  $("sReady").textContent=ass.filter(s=>s.lv>=3).length;$("sSes").textContent=S.profile.sessions||0;
+  const up=ass.filter(s=>s.next&&s.next>today).sort((a,b)=>a.next<b.next?-1:1).slice(0,5);
+  $("due").innerHTML=(due.length?due.map(s=>`<div class="q"><span>${esc(s.n)}</span><small class="over">${s.next<today?"overdue":"due today"}</small></div>`).join(""):`<p class="empty">No reviews due today.</p>`)+
+    (up.length?`<h3 style="font-size:16px;margin:16px 0 4px">Coming up</h3>`+up.map(s=>`<div class="q"><span>${esc(s.n)}</span><small>${esc(s.next)} · box ${esc(s.box)}</small></div>`).join(""):"");
+  const miss=(S.log||[]).filter(e=>e.kind==="miss").slice(-8).reverse();
+  $("best").innerHTML=miss.length?miss.map(e=>`<div class="q"><span><b>${esc(e.topic)}</b><br><span class="meta">${esc(e.note)}</span></span><small>${esc(e.d)}</small></div>`).join(""):`<p class="empty">No misconceptions found yet. Any you show in an answer get recorded here so we can come back to them.</p>`;
+  $("tabs").innerHTML=["All",...BR].map(b=>`<button type="button" aria-pressed="${b===filter}" data-b="${esc(b)}">${esc(b)}</button>`).join("");
+  $("tree").innerHTML=BR.filter(b=>filter==="All"||b===filter).map(b=>{const k=sk.filter(s=>s.b===b);if(!k.length)return"";const a=avg(b);
+    return `<div class="branch"><h3>${esc(b)} <small>${a.any?"avg "+(a.v*4).toFixed(1)+" / 4":"in the fog"}</small></h3><div class="grid">`+k.map(s=>{
+      const f=s.lv==null,lk=!!s.locked&&f,lv=s.lv??0;
+      return `<div class="sk ${lk?"lock":f?"fog":""}"><div class="top"><span class="nm">${esc(s.n)}</span><span class="tier">T${esc(s.t)}</span></div>
+      <div class="pips">${[1,2,3,4].map(i=>`<i class="${!f&&lv>=i?"on":""}"></i>`).join("")}</div>
+      <div class="meta">${lk?"Locked":f?"Lv ? · not assessed":`Lv ${lv} · box ${esc(s.box??1)}${s.next?" · next "+esc(s.next):""}`}</div>
+      ${s.note?`<div class="note">${esc(s.note)}</div>`:""}</div>`}).join("")+`</div></div>`}).join("")||`<p class="empty">Skill tree not loaded yet.</p>`;
+  const lg=(S.log||[]).slice(-15).reverse();
+  $("log").innerHTML=lg.length?`<table class="stack"><thead><tr><th>Date</th><th>Topic</th><th>Result</th><th>Note</th></tr></thead><tbody>`+
+    lg.map(e=>`<tr><td style="white-space:nowrap">${esc(e.d)}</td><td>${esc(e.topic)}</td><td class="${e.ok?"ok":"ko"}">${e.ok?"Hit":"Miss"}</td><td>${esc(e.note)}</td></tr>`).join("")+`</tbody></table>`:`<p class="empty">No battles yet. Your first diagnostic round starts it.</p>`;
+  drawRadar()}
+
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.b;render()});
+render();
+
+function apply(d,how){if(d&&Array.isArray(d.skills)){S={profile:d.profile||{},skills:d.skills,log:d.log||[]};$("status").textContent=how}else $("status").textContent="state.json has no skills list.";render()}
+$("pick").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{apply(JSON.parse(await f.text()),"Loaded "+f.name)}catch(err){$("status").textContent="That file isn't valid JSON."}});
+fetch("state.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>apply(d,"Loaded state.json")).catch(()=>{$("status").textContent="Couldn't fetch state.json (opening the file directly blocks it). Pick it below, or serve the folder.";$("pickw").hidden=false});
+}
+</script>
+</body>
+</html>

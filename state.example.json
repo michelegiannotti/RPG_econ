@@ -1,0 +1,505 @@
+{
+ "profile": {
+  "name": "Your Name",
+  "started": "2026-12-02",
+  "sessions": 0
+ },
+ "skills": [
+  {
+   "id": "calc1",
+   "n": "Calculus 1: limits, derivatives, chain rule",
+   "b": "Math",
+   "t": 0,
+   "lv": null
+  },
+  {
+   "id": "calc_int",
+   "n": "Integration techniques",
+   "b": "Math",
+   "t": 0,
+   "lv": null
+  },
+  {
+   "id": "series",
+   "n": "Series & Taylor expansions",
+   "b": "Math",
+   "t": 0,
+   "lv": null
+  },
+  {
+   "id": "multivar",
+   "n": "Multivariable calculus: gradients, Hessians, Jacobians",
+   "b": "Math",
+   "t": 0,
+   "lv": null
+  },
+  {
+   "id": "multint",
+   "n": "Multiple integrals & change of variables",
+   "b": "Math",
+   "t": 0,
+   "lv": null
+  },
+  {
+   "id": "linalg",
+   "n": "Linear algebra: rank, inverses, projections",
+   "b": "Math",
+   "t": 0,
+   "lv": null
+  },
+  {
+   "id": "eig",
+   "n": "Eigendecomposition, SVD, definiteness",
+   "b": "Math",
+   "t": 0,
+   "lv": null
+  },
+  {
+   "id": "matcalc",
+   "n": "Matrix calculus",
+   "b": "Math",
+   "t": 0,
+   "lv": null
+  },
+  {
+   "id": "analysis",
+   "n": "Real analysis: sequences, continuity, compactness",
+   "b": "Math",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "optim",
+   "n": "Constrained optimization: Lagrange, KKT, envelope",
+   "b": "Math",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "dp",
+   "n": "Fixed points & dynamic programming",
+   "b": "Math",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "prob",
+   "n": "Probability basics: Bayes, independence, counting",
+   "b": "Prob & Stats",
+   "t": 0,
+   "lv": null
+  },
+  {
+   "id": "dist",
+   "n": "Distributions & transformations of random variables",
+   "b": "Prob & Stats",
+   "t": 0,
+   "lv": null
+  },
+  {
+   "id": "condexp",
+   "n": "Conditional expectation & iterated expectations",
+   "b": "Prob & Stats",
+   "t": 0,
+   "lv": null
+  },
+  {
+   "id": "asym",
+   "n": "Asymptotics: LLN, CLT, Slutsky, delta method",
+   "b": "Prob & Stats",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "estim",
+   "n": "Estimation theory: MLE, sufficiency, Cramér–Rao",
+   "b": "Prob & Stats",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "testing",
+   "n": "Hypothesis testing: Wald, LR, LM, power",
+   "b": "Prob & Stats",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "boot",
+   "n": "Bootstrap & resampling",
+   "b": "Prob & Stats",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "olsmat",
+   "n": "OLS in matrix form, FWL theorem",
+   "b": "Econometrics",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "olsasy",
+   "n": "OLS asymptotics",
+   "b": "Econometrics",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "se",
+   "n": "Robust & clustered standard errors",
+   "b": "Econometrics",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "iv",
+   "n": "IV / 2SLS, weak instruments",
+   "b": "Econometrics",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "gmm",
+   "n": "GMM & extremum estimators",
+   "b": "Econometrics",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "mle_dc",
+   "n": "MLE & discrete choice: logit, probit",
+   "b": "Econometrics",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "panel",
+   "n": "Panel data: FE, RE, dynamic panels",
+   "b": "Econometrics",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "nonpar",
+   "n": "Nonparametrics: kernels, sieves",
+   "b": "Econometrics",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "po",
+   "n": "Potential outcomes & identification",
+   "b": "Causal Inference",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "rct",
+   "n": "Randomized experiments & inference",
+   "b": "Causal Inference",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "selobs",
+   "n": "Selection on observables: matching, IPW, doubly robust",
+   "b": "Causal Inference",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "late",
+   "n": "IV as LATE: compliers, monotonicity",
+   "b": "Causal Inference",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "did",
+   "n": "Classic difference-in-differences",
+   "b": "Causal Inference",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "rdd",
+   "n": "Regression discontinuity",
+   "b": "Causal Inference",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "synth",
+   "n": "Synthetic control",
+   "b": "Causal Inference",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "consumer",
+   "n": "Consumer & producer theory, duality",
+   "b": "Micro & Structural",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "ge",
+   "n": "General equilibrium & welfare theorems",
+   "b": "Micro & Structural",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "games",
+   "n": "Game theory: Nash, SPE, Bayesian games",
+   "b": "Micro & Structural",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "info",
+   "n": "Information economics & mechanism design",
+   "b": "Micro & Structural",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "growth",
+   "n": "Growth: Solow, Ramsey, endogenous growth",
+   "b": "Micro & Structural",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "struct_static",
+   "n": "Structural demand estimation: BLP-style",
+   "b": "Micro & Structural",
+   "t": 2,
+   "lv": null
+  },
+  {
+   "id": "struct_dyn",
+   "n": "Dynamic structural models: Rust-style",
+   "b": "Micro & Structural",
+   "t": 2,
+   "lv": null
+  },
+  {
+   "id": "sl",
+   "n": "Statistical learning: bias–variance, CV",
+   "b": "ML / DL / AI",
+   "t": 2,
+   "lv": null
+  },
+  {
+   "id": "reg",
+   "n": "Regularization: ridge, lasso, elastic net",
+   "b": "ML / DL / AI",
+   "t": 2,
+   "lv": null
+  },
+  {
+   "id": "trees",
+   "n": "Trees, random forests, boosting",
+   "b": "ML / DL / AI",
+   "t": 2,
+   "lv": null
+  },
+  {
+   "id": "lt",
+   "n": "Learning theory basics",
+   "b": "ML / DL / AI",
+   "t": 2,
+   "lv": null
+  },
+  {
+   "id": "nn",
+   "n": "Neural nets & backprop by hand",
+   "b": "ML / DL / AI",
+   "t": 2,
+   "lv": null
+  },
+  {
+   "id": "opt_dl",
+   "n": "Optimization for deep learning: SGD, Adam",
+   "b": "ML / DL / AI",
+   "t": 2,
+   "lv": null
+  },
+  {
+   "id": "arch",
+   "n": "CNNs & RNNs",
+   "b": "ML / DL / AI",
+   "t": 2,
+   "lv": null
+  },
+  {
+   "id": "transf",
+   "n": "Attention & transformers",
+   "b": "ML / DL / AI",
+   "t": 2,
+   "lv": null
+  },
+  {
+   "id": "gen",
+   "n": "Generative models: VAE, diffusion, LLMs",
+   "b": "ML / DL / AI",
+   "t": 2,
+   "lv": null
+  },
+  {
+   "id": "rl",
+   "n": "Reinforcement learning basics",
+   "b": "ML / DL / AI",
+   "t": 2,
+   "lv": null
+  },
+  {
+   "id": "py",
+   "n": "Python: NumPy, pandas, statsmodels",
+   "b": "Coding",
+   "t": 0,
+   "lv": null
+  },
+  {
+   "id": "r",
+   "n": "R: tidyverse, fixest",
+   "b": "Coding",
+   "t": 0,
+   "lv": null
+  },
+  {
+   "id": "stata",
+   "n": "Stata: reghdfe, do-file workflow",
+   "b": "Coding",
+   "t": 0,
+   "lv": null
+  },
+  {
+   "id": "sim",
+   "n": "Monte Carlo simulation",
+   "b": "Coding",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "estcode",
+   "n": "Coding estimators from scratch",
+   "b": "Coding",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "torch",
+   "n": "PyTorch",
+   "b": "Coding",
+   "t": 2,
+   "lv": null
+  },
+  {
+   "id": "repro",
+   "n": "Reproducibility: git, project structure",
+   "b": "Coding",
+   "t": 1,
+   "lv": null
+  },
+  {
+   "id": "dml",
+   "n": "Double/debiased machine learning",
+   "b": "Frontier",
+   "t": 3,
+   "lv": null,
+   "locked": true
+  },
+  {
+   "id": "hte",
+   "n": "Heterogeneous effects & causal forests",
+   "b": "Frontier",
+   "t": 3,
+   "lv": null,
+   "locked": true
+  },
+  {
+   "id": "stagdid",
+   "n": "Staggered DiD & new estimators",
+   "b": "Frontier",
+   "t": 3,
+   "lv": null,
+   "locked": true
+  },
+  {
+   "id": "sdid",
+   "n": "Synthetic DiD",
+   "b": "Frontier",
+   "t": 3,
+   "lv": null,
+   "locked": true
+  },
+  {
+   "id": "shiftshare",
+   "n": "Shift-share designs",
+   "b": "Frontier",
+   "t": 3,
+   "lv": null,
+   "locked": true
+  },
+  {
+   "id": "designinf",
+   "n": "Design-based inference",
+   "b": "Frontier",
+   "t": 3,
+   "lv": null,
+   "locked": true
+  },
+  {
+   "id": "partialid",
+   "n": "Partial identification",
+   "b": "Frontier",
+   "t": 3,
+   "lv": null,
+   "locked": true
+  },
+  {
+   "id": "eb",
+   "n": "Empirical Bayes & shrinkage",
+   "b": "Frontier",
+   "t": 3,
+   "lv": null,
+   "locked": true
+  },
+  {
+   "id": "conformal",
+   "n": "Conformal prediction",
+   "b": "Frontier",
+   "t": 3,
+   "lv": null,
+   "locked": true
+  },
+  {
+   "id": "llm_econ",
+   "n": "LLMs & text as data in economics",
+   "b": "Frontier",
+   "t": 3,
+   "lv": null,
+   "locked": true
+  },
+  {
+   "id": "adaptive",
+   "n": "Adaptive experiments & bandits",
+   "b": "Frontier",
+   "t": 3,
+   "lv": null,
+   "locked": true
+  },
+  {
+   "id": "mlstruct",
+   "n": "ML for structural estimation",
+   "b": "Frontier",
+   "t": 3,
+   "lv": null,
+   "locked": true
+  }
+ ],
+ "log": []
+}
